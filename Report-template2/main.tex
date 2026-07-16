@@ -1,0 +1,245 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\RequirePackage{iftex}
+\ifPDFTeX
+  \errmessage{This Chinese report must be compiled with XeLaTeX.}
+\fi
+\documentclass[UTF8,zihao=-4,a4paper,openany,oneside,fontset=fandol]{ctexbook}
+
+\usepackage[a4paper,left=3.0cm,right=2.6cm,top=2.8cm,bottom=2.8cm,headsep=0.55cm,footskip=1.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=2em}
+\sloppy
+\urlstyle{same}
+\graphicspath{{../assets/}{assets/}}
+
+\ctexset{
+  chapter = {
+    name = {第,章},
+    number = \arabic{chapter},
+    aftername = \quad,
+    format = \centering\heiti\zihao{3},
+    beforeskip = 14bp,
+    afterskip = 24bp,
+    pagestyle = fancy
+  },
+  section = {
+    format = \heiti\zihao{4},
+    beforeskip = 14bp,
+    afterskip = 7bp
+  },
+  subsection = {
+    format = \heiti\zihao{-4},
+    beforeskip = 10bp,
+    afterskip = 5bp
+  }
+}
+
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\tablename}{表}
+\renewcommand{\bibname}{参考文献}
+\setcounter{tocdepth}{1}
+
+% A standard LaTeX table of contents is populated on the second compilation.
+% This compact preview prevents the template page from being blank on a first,
+% single XeLaTeX run; once main.toc exists, the automatic contents replace it.
+\newcommand{\TemplateTocChapter}[2]{%
+  \par\noindent\bfseries #1\nobreak\leaders\hbox to 0.8em{\hss.\hss}\hfill\nobreak
+  \makebox[2em][r]{#2}\par\vspace{0.55em}%
+}
+\newcommand{\TemplateTocSection}[2]{%
+  \par\noindent\hspace*{2em}#1\nobreak\leaders\hbox to 0.8em{\hss.\hss}\hfill\nobreak
+  \makebox[2em][r]{#2}\par\vspace{0.30em}%
+}
+\newcommand{\TemplateTocPreview}{%
+  \TemplateTocChapter{摘要}{I}
+  \TemplateTocChapter{第1章\quad 引言}{1}
+  \TemplateTocSection{1.1\quad 写作背景}{1}
+  \TemplateTocSection{1.2\quad 报告结构}{1}
+  \TemplateTocChapter{第2章\quad 问题定义与方法}{2}
+  \TemplateTocSection{2.1\quad 问题定义}{2}
+  \TemplateTocSection{2.2\quad 方法组织}{2}
+  \TemplateTocChapter{第3章\quad 结果与讨论}{3}
+  \TemplateTocSection{3.1\quad 结果示例}{3}
+  \TemplateTocSection{3.2\quad 讨论要点}{3}
+  \TemplateTocChapter{第4章\quad 结论}{4}
+  \TemplateTocChapter{参考文献}{5}
+}
+\makeatletter
+\newcommand{\TemplateTableOfContents}{%
+  \IfFileExists{\jobname.toc}{%
+    \tableofcontents
+  }{%
+    \chapter*{\contentsname}%
+    \TemplateTocPreview
+    \@starttoc{toc}% initialize the automatic contents for the next run
+  }%
+}
+\makeatother
+
+% ------------------------- Header and footer -------------------------
+% The running header intentionally contains no course, report, chapter, or personal metadata.
+\pagestyle{fancy}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\fancyhead[L]{\zihao{-5}课程作业模板}
+\fancyfoot[C]{\zihao{-5}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\zihao{-5}课程作业模板}
+  \fancyfoot[C]{\zihao{-5}\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+% ------------------------- Template metadata -------------------------
+% Edit only this block when preparing a new course report.
+\newcommand{\reporttitle}{请填写报告题目}
+\newcommand{\shortreporttitle}{请填写报告题目}
+\newcommand{\studentid}{请填写学号}
+\newcommand{\studentname}{请填写姓名}
+\newcommand{\reportyear}{20XX}
+\newcommand{\reportmonth}{XX}
+\newcommand{\reportday}{XX}
+\newcommand{\reportdate}{\reportyear 年 \reportmonth 月 \reportday 日}
+\hypersetup{pdfauthor={}}
+
+\begin{document}
+
+% ------------------------- Cover and Originality Statement -------------------------
+% These two pages are generated entirely in LaTeX and require no external PDF.
+\newgeometry{left=3.0cm,right=3.0cm,top=2.8cm,bottom=2.5cm}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{1.2cm}
+    {\songti\zihao{2}《请填写课程名称》\par}
+    \vspace{0.8cm}
+    \includegraphics[width=6.75cm]{report-template2-title.png}\par
+
+    \vspace{6.0cm}
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{>{\heiti\zihao{3}}l@{\hspace{0.6cm}}c}
+      题目： & \underline{\makebox[9.2cm][c]{\heiti\zihao{3}\shortreporttitle}} \\
+      学号： & \underline{\makebox[9.2cm][c]{\heiti\zihao{3}\studentid}} \\
+      姓名： & \underline{\makebox[9.2cm][c]{\heiti\zihao{3}\studentname}}
+    \end{tabular}
+
+    \vfill
+    {\heiti\zihao{3}
+      \underline{\makebox[2.4cm][c]{\reportyear}} 年\quad
+      \underline{\makebox[1.7cm][c]{\reportmonth}} 月\quad
+      \underline{\makebox[1.7cm][c]{\reportday}} 日\par
+    }
+  \end{center}
+\end{titlepage}
+\restoregeometry
+
+\newgeometry{left=3.2cm,right=3.2cm,top=3.0cm,bottom=2.8cm}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    {\heiti\zihao{2}原创性声明\par}
+  \end{center}
+
+  \vspace{1.5cm}
+  {\songti\zihao{-4}\setstretch{1.8}
+  本人郑重声明：所提交的课程报告是在独立学习与研究的基础上完成的。除文中已经注明引用的内容外，本报告不包含他人已经发表或撰写的成果。对本报告的完成提供帮助的个人和资料，均已在文中以适当方式说明。本人了解并愿意承担因违反学术诚信规范所产生的相应责任。
+
+  \vspace{1em}
+  本声明页为通用模板。正式提交前，请根据课程和学校的实际要求核对并修改声明内容。
+  }
+
+  \vfill
+  \begin{flushright}
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{rl}
+      签名： & \underline{\makebox[5.2cm][c]{\studentname}} \\
+      日期： & \underline{\makebox[5.2cm][c]{\reportdate}}
+    \end{tabular}
+  \end{flushright}
+\end{titlepage}
+\restoregeometry
+
+\pagenumbering{Roman}
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+本文档为中文课程报告的通用排版模板。正式使用时，请将本段替换为报告的研究背景、目标、方法、主要结果和结论。摘要应能够独立传达报告的核心信息，不依赖正文中的图表或未解释缩写。模板中不保留原作业的正文、数据、代码和插图，仅提供封面、声明页、标题层级、公式、表格与参考文献格式示例。
+
+\vspace{\baselineskip}
+\noindent\textbf{关键词：}课程报告；LaTeX 模板；排版示例；学术写作
+\clearpage
+
+\TemplateTableOfContents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{引言}
+\section{写作背景}
+引言应从实际需求或理论问题出发，逐步缩小到本报告要处理的具体任务。建议说明为什么该问题值得研究、现有方法存在哪些局限，以及报告将使用什么视角进行分析。
+
+\section{报告结构}
+后续章节可按“问题定义—方法设计—结果分析—讨论与结论”的顺序组织。如果报告属于综述类作业，也可替换为“发展脉络—方法分类—关键问题—未来方向”。
+
+\chapter{问题定义与方法}
+\section{问题定义}
+设状态变量为 $x_t$，决策变量为 $u_t$，环境条件为 $c_t$。一个通用的优化目标可写为
+\begin{equation}
+  \min_{\boldsymbol{u}}\quad
+  J(\boldsymbol{u})=\sum_{t=1}^{T}L(x_t,u_t,c_t)+\lambda R(\boldsymbol{u}),
+\end{equation}
+其中 $L(\cdot)$ 表示主要任务损失，$R(\cdot)$ 表示正则项或约束惩罚，$\lambda$ 为权重系数。
+
+\section{方法组织}
+方法章节应给出可理解、可检查的分析过程，并包含以下内容：
+\begin{enumerate}
+  \item 输入、输出、变量与基本假设；
+  \item 核心模型、推导逻辑或处理流程；
+  \item 对比方法、评价指标与实验设置；
+  \item 不确定性、偏差来源与适用边界。
+\end{enumerate}
+
+\chapter{结果与讨论}
+\section{结果示例}
+表~\ref{tab:example} 展示一个通用对比格式。所有示例数字在正式提交前都应替换为可核查的结果。
+\begin{table}[htbp]
+\centering
+\caption{通用结果对比表}
+\label{tab:example}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+方案 & 指标 A & 指标 B & 综合评价 \\
+\midrule
+基准方法 & 0.72 & 0.68 & 参考 \\
+改进方法 & 0.81 & 0.76 & 较好 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{讨论要点}
+讨论应解释结果而不是重复结果。可从机理解释、对比差异、参数敏感性、数据偏差和实际应用限制等方面展开。对于未经验证的判断，应明确标注为假设或未来工作。引用参考文献时，可使用与 \texttt{main.tex} 同级的 \texttt{references.bib} 文件，例如模板引用~\cite{examplebook}。
+
+\chapter{结论}
+结论应回应引言中提出的问题，概括最可靠的发现、实际含义与主要限制。请在正式使用时删除全部示例文字，并换成与报告证据一致的内容。
+
+\clearpage
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
